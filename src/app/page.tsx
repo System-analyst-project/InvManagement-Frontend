@@ -6,15 +6,14 @@ export default function LoginPage() {
                 <div className="flex">
 
                     <h1 className="text-5xl font-bold mb-4 text-white">
-                        INVENTORY
-                    </h1>
+                        WareLink                    </h1>
                     <div className="bg-blue-500 w-40 h-20"></div>
                 </div>
 
                 <div className="flex">
                     <div className="bg-blue-500 w-40 h-20"></div>
                     <h1 className="text-5xl font-bold mb-4 text-white">
-                        MANAGEMENT
+                        Application
                     </h1>
                 </div>
             </div>
