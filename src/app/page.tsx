@@ -1,3 +1,4 @@
+import Logo from "@/components/logo";
 export default function LoginPage() {
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
@@ -13,14 +14,14 @@ export default function LoginPage() {
           <div className="bg-[#1389D8] w-32 h-12 md:w-40 md:h-20"></div>
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white text-center md:text-left">
             Application
-          </h1>
+          </h1>/
         </div>
       </div>
-      {/* Right Column */}
+      {/* Right Column */}  
       <div className="md:w-1/2 w-full flex flex-col justify-center items-center bg-white py-8 px-4">
         <div className="flex flex-col justify-center items-center w-full h-full">
-          <img src="/img/logo.png" alt="Logo" className="w-32 md:w-1/2 mb-4" />
-          <h2 className="text-xl md:text-2xl font-bold text-gray-700 mb-6 text-center"> 
+          <Logo />
+          <h2 className="text-xl md:text-2xl font-bold text-gray-700 mb-6 text-center">
             Login your account
           </h2>
           <form className="w-full flex flex-col gap-4 max-w-sm">
