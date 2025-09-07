@@ -65,7 +65,9 @@ export default function SuggestionPage() {
           </div>
         </div>
          <div className="w-full max-w-md flex justify-end mt-6">
-          <button className="btn rounded">Next</button>
+          <a href="/dashboard">
+            <button className="bg-[#E9E9E9] text-gray-800 px-6 py-3 rounded-lg shadow hover:bg-gray-400 transition">Next</button>
+          </a>
         </div>
       </div>
     </div>
