@@ -1,5 +1,5 @@
 "use client";
-
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Eye, EyeOff, Package, X } from "lucide-react";
 import Logo from "@/components/logo";
@@ -26,6 +26,7 @@ export default function LoginPage() {
   const [signUpSuccess, setSignUpSuccess] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
   const [showSignUpModal, setShowSignUpModal] = useState(false);
+  const router = useRouter();
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -46,102 +47,108 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsLoading(true);
-    setError("");
+    router.push("/dashboard");
+    // window.location.href = "/dashboard";
+    // setIsLoading(true);
+    // setError("");
 
-    try {
-      // FIXED: Point to your Spring Boot backend
-      const response = await fetch("", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+    // try {
+    //   // FIXED: Point to your Spring Boot backend
+    //   const response = await fetch("", {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //     },
+    //     body: JSON.stringify(formData),
+    //   });
 
-      if (response.ok) {
-        const data = await response.json();
+    //   if (response.ok) {
+    //     const data = await response.json();
 
-        // Store both token and user data
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("user", JSON.stringify(data));
+    //     // Store both token and user data
+    //     localStorage.setItem("token", data.token);
+    //     localStorage.setItem("user", JSON.stringify(data));
 
-        console.log("Login successful!");
+    //     console.log("Login successful!");
 
-        // FIXED: Enable dashboard redirect
-        window.location.href = "/dashboard";
-      } else {
-        const errorData = await response.json();
-        setError(errorData.message || "Login failed");
-      }
-    } catch (err) {
-      console.error("Login error:", err);
-      setError("Network error. Please check if backend is running.");
-    } finally {
-      setIsLoading(false);
-    }
+    //     // FIXED: Enable dashboard redirect
+
+    //   } else {
+    //     const errorData = await response.json();
+    //     setError(errorData.message || "Login failed");
+    //   }
+    // } catch (err) {
+    //   console.error("Login error:", err);
+    //   setError("Network error. Please check if backend is running.");
+    // } finally {
+    //   setIsLoading(false);
+    // }
   };
 
   const handleSignUpSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSignUpLoading(true);
-    setSignUpError("");
-    setSignUpSuccess("");
+    router.push("/dashboard");
+    // window.location.href = "/dashboard";
+    // setIsSignUpLoading(true);
+    // setSignUpError("");
+    // setSignUpSuccess("");
 
-    // Validate passwords match
-    if (signUpData.password !== signUpData.confirmPassword) {
-      setSignUpError("Passwords do not match");
-      setIsSignUpLoading(false);
-      return;
-    }
 
-    // Validate password length
-    if (signUpData.password.length < 6) {
-      setSignUpError("Password must be at least 6 characters long");
-      setIsSignUpLoading(false);
-      return;
-    }
 
-    try {
-      const response = await fetch("", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username: signUpData.username,
-          email: signUpData.email,
-          password: signUpData.password,
-        }),
-      });
+    // // Validate passwords match
+    // if (signUpData.password !== signUpData.confirmPassword) {
+    //   setSignUpError("Passwords do not match");
+    //   setIsSignUpLoading(false);
+    //   return;
+    // }
 
-      if (response.ok) {
-        const data = await response.json();
-        setSignUpSuccess("Account created successfully! You can now sign in.");
+    // // Validate password length
+    // if (signUpData.password.length < 6) {
+    //   setSignUpError("Password must be at least 6 characters long");
+    //   setIsSignUpLoading(false);
+    //   return;
+    // }
 
-        // Clear form
-        setSignUpData({
-          username: "",
-          email: "",
-          password: "",
-          confirmPassword: "",
-        });
+    // try {
+    //   const response = await fetch("", {
+    //     method: "POST",
+    //     headers: {
+    //       "Content-Type": "application/json",
+    //     },
+    //     body: JSON.stringify({
+    //       username: signUpData.username,
+    //       email: signUpData.email,
+    //       password: signUpData.password,
+    //     }),
+    //   });
 
-        // Close modal after 2 seconds
-        setTimeout(() => {
-          setShowSignUpModal(false);
-          setSignUpSuccess("");
-        }, 2000);
-      } else {
-        const errorData = await response.json();
-        setSignUpError(errorData.message || "Registration failed");
-      }
-    } catch (err) {
-      console.error("Registration error:", err);
-      setSignUpError("Network error. Please check if backend is running.");
-    } finally {
-      setIsSignUpLoading(false);
-    }
+    //   if (response.ok) {
+    //     const data = await response.json();
+    //     setSignUpSuccess("Account created successfully! You can now sign in.");
+
+    //     // Clear form
+    //     setSignUpData({
+    //       username: "",
+    //       email: "",
+    //       password: "",
+    //       confirmPassword: "",
+    //     });
+
+    //     // Close modal after 2 seconds
+    //     setTimeout(() => {
+    //       setShowSignUpModal(false);
+    //       setSignUpSuccess("");
+    //     }, 2000);
+    //   } else {
+    //     const errorData = await response.json();
+    //     setSignUpError(errorData.message || "Registration failed");
+    //   }
+    // } catch (err) {
+    //   console.error("Registration error:", err);
+    //   setSignUpError("Network error. Please check if backend is running.");
+    // } finally {
+    //   setIsSignUpLoading(false);
+    // }
   };
 
   return (
