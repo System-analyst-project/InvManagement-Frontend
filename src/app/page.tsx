@@ -27,7 +27,7 @@ export default function LoginPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data?.error || "Login failed");
       localStorage.setItem("token", data.token);
-      router.push("/dashboard");
+      router.push("/suggestion");
     } catch (err: any) {
       setError(err.message);
     } finally {
