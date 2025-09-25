@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import {
   LayoutDashboard,
   Package,
@@ -21,7 +22,6 @@ const navigation = [
   { name: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
   { name: "User", href: "/dashboard/user", icon: Users },
   {name: "Suppliers", href: "/dashboard/supplier", icon: Users },
-  { name: "Reports", href: "/dashboard/reports", icon: BarChart3 },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -29,13 +29,15 @@ function SidebarContent({ currentPage }: { currentPage: string }) {
   return (
     <div className="flex flex-col h-full bg-white border-r border-gray-200">
       {/* Logo */}
-      <div className="flex items-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
-        <div className="flex items-center space-x-2">
-          <div className="w-6 h-6 bg-black flex items-center justify-center">
-            <div className="text-white font-bold text-sm">▶</div>
-          </div>
-          <span className="text-lg font-bold text-black">INVENTORY</span>
-        </div>
+      <div className="flex items-center justify-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
+        <Image
+          src="/img/Logo_remove.png"
+          alt="Logo"
+          width={200}
+          height={52}
+          className="w-32 h-auto"
+          priority
+        />
       </div>
       {/* User Panel Label */}
       <div className="px-4 py-3">
@@ -277,7 +279,7 @@ export default function UserPage() {
                 <input
                   type="text"
                   placeholder="Search users"
-                  className="w-full pl-10 pr-4 py-2 border rounded bg-gray-50 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full pl-10 pr-4 py-2 rounded bg-gray-50 text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -353,7 +355,7 @@ export default function UserPage() {
                     <label className="block text-gray-700 mb-1">Name</label>
                     <input
                       type="text"
-                      className="w-full border rounded px-3 py-2 text-gray-900"
+                      className="w-full rounded px-3 py-2 text-gray-900"
                       placeholder="Enter name"
                       value={addName}
                       onChange={e => setAddName(e.target.value)}
@@ -364,7 +366,7 @@ export default function UserPage() {
                     <label className="block text-gray-700 mb-1">Email</label>
                     <input
                       type="email"
-                      className="w-full border rounded px-3 py-2 text-gray-900"
+                      className="w-full rounded px-3 py-2 text-gray-900"
                       placeholder="Enter email"
                       value={addEmail}
                       onChange={e => setAddEmail(e.target.value)}
@@ -375,7 +377,7 @@ export default function UserPage() {
                     <label className="block text-gray-700 mb-1">Password</label>
                     <input
                       type="password"
-                      className="w-full border rounded px-3 py-2 text-gray-900"
+                      className="w-full rounded px-3 py-2 text-gray-900"
                       placeholder="Enter password"
                       value={addPassword}
                       onChange={e => setAddPassword(e.target.value)}
@@ -385,7 +387,7 @@ export default function UserPage() {
                   <div className="mb-4">
                     <label className="block text-gray-700 mb-1">Role</label>
                     <select
-                      className="w-full border rounded px-3 py-2 text-gray-900"
+                      className="w-full rounded px-3 py-2 text-gray-900"
                       value={addRole}
                       onChange={e => setAddRole(e.target.value)}
                     >

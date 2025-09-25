@@ -56,7 +56,6 @@ const navigation = [
   { name: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
   { name: "User", href: "/dashboard/user", icon: Users },
   { name: "Suppliers", href: "/dashboard/supplier", icon: Users },
-  { name: "Reports", href: "/dashboard/reports", icon: BarChart3 },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
