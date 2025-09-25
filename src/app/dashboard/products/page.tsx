@@ -45,6 +45,8 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Inventory", href: "/dashboard/products", icon: Package },
   { name: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
+  { name: "User", href: "/dashboard/user", icon: Users },
+  { name: "Suppliers", href: "/dashboard/supplier", icon: Users },
   { name: "Reports", href: "/dashboard/reports", icon: BarChart3 },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
@@ -66,6 +68,25 @@ export default function InventoryPage() {
   const [pageNumber, setPageNumber] = useState(1);
   const [productsPerPage] = useState(10);
 
+  // Add Product Modal State
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [addLoading, setAddLoading] = useState(false);
+  const [addError, setAddError] = useState<string | null>(null);
+  const [addProductForm, setAddProductForm] = useState({
+    name: "",
+    sku: "",
+    category: "",
+    quantity: 0,
+    price: 0,
+    location: "",
+  });
+
+  // Categories from backend
+  const [categories, setCategories] = useState<string[]>([]);
+  // For create new category modal
+  const [showCreateCategory, setShowCreateCategory] = useState(false);
+  const [newCategory, setNewCategory] = useState("");
+
   useEffect(() => {
     // Check authentication
     const token = localStorage.getItem("token");
@@ -86,6 +107,7 @@ export default function InventoryPage() {
     }
 
     loadInventoryData();
+    loadCategories();
   }, []);
 
   useEffect(() => {
@@ -152,6 +174,28 @@ export default function InventoryPage() {
     }
   };
 
+  // Fetch categories from backend
+  const loadCategories = async () => {
+    try {
+      const token = localStorage.getItem("token");
+      if (!token) return;
+      const res = await fetch("http://localhost:8080/api/categories", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "Content-Type": "application/json",
+        },
+      });
+      if (res.ok) {
+        const data = await res.json();
+        setCategories(data.categories || data); // adjust according to your API response
+      } else {
+        setCategories([]);
+      }
+    } catch (err) {
+      setCategories([]);
+    }
+  };
+
   const filterProducts = () => {
     let filtered = products;
 
@@ -192,8 +236,68 @@ export default function InventoryPage() {
   );
   const totalPages = Math.ceil(filteredProducts.length / productsPerPage);
 
+  // Add Product Handler
+  const onAddProduct = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAddLoading(true);
+    setAddError(null);
+    try {
+      const token = localStorage.getItem("token");
+      const res = await fetch("http://localhost:8080/api/products", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(addProductForm),
+      });
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.message || "Failed to add product");
+      }
+      setShowAddModal(false);
+      setAddProductForm({
+        name: "",
+        sku: "",
+        category: "",
+        quantity: 0,
+        price: 0,
+        location: "",
+      });
+      // reload products
+      loadInventoryData();
+    } catch (err: any) {
+      setAddError(err.message || "Failed to add product");
+    } finally {
+      setAddLoading(false);
+    }
+  };
+
+  // Create new category handler
+  const onCreateCategory = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCategory.trim()) return;
+    try {
+      const token = localStorage.getItem("token");
+      await fetch("http://localhost:8080/api/categories", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ name: newCategory }),
+      });
+      setCategories([...categories, newCategory]);
+      setAddProductForm({ ...addProductForm, category: newCategory });
+      setShowCreateCategory(false);
+      setNewCategory("");
+    } catch (err) {
+      // handle error if needed
+    }
+  };
+
   const handleAddProduct = () => {
-    console.log("Add product clicked");
+    setShowAddModal(true);
   };
 
   const handleEditProduct = (productId: number) => {
@@ -458,7 +562,7 @@ export default function InventoryPage() {
                         placeholder="Search products..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
-                        className="pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                        className="pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-700"
                       />
                     </div>
 
@@ -595,6 +699,156 @@ export default function InventoryPage() {
                 </div>
               )}
             </div>
+
+            {/* Add Product Modal */}
+            {showAddModal && (
+              <div className="fixed inset-0 bg-white bg-opacity-90 flex items-center justify-center p-4 z-50">
+                <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
+                  <div className="flex items-center justify-between p-6 border-b border-gray-200">
+                    <h2 className="text-xl font-bold text-gray-900">Add Product</h2>
+                    <button
+                      onClick={() => setShowAddModal(false)}
+                      className="text-gray-400 hover:text-gray-600"
+                    >
+                      <X className="h-6 w-6" />
+                    </button>
+                  </div>
+                  <form onSubmit={onAddProduct} className="p-6 space-y-4">
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Name *</label>
+                      <input
+                        type="text"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.name}
+                        onChange={e => setAddProductForm({ ...addProductForm, name: e.target.value })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">SKU</label>
+                      <input
+                        type="text"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.sku}
+                        onChange={e => setAddProductForm({ ...addProductForm, sku: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
+                      <select
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.category}
+                        onChange={e => {
+                          if (e.target.value === "__create__") {
+                            setShowCreateCategory(true);
+                          } else {
+                            setAddProductForm({ ...addProductForm, category: e.target.value });
+                          }
+                        }}
+                        required
+                      >
+                        <option value="">Select category</option>
+                        {categories.map((cat) => (
+                          <option key={cat} value={cat}>{cat}</option>
+                        ))}
+                        <option value="__create__" className="text-blue-600 font-bold">+ Create new category</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Quantity *</label>
+                      <input
+                        type="number"
+                        min={0}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.quantity}
+                        onChange={e => setAddProductForm({ ...addProductForm, quantity: Number(e.target.value) })}
+                        required
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Price</label>
+                      <input
+                        type="number"
+                        min={0}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.price}
+                        onChange={e => setAddProductForm({ ...addProductForm, price: Number(e.target.value) })}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                      <input
+                        type="text"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-900"
+                        value={addProductForm.location}
+                        onChange={e => setAddProductForm({ ...addProductForm, location: e.target.value })}
+                      />
+                    </div>
+                    {addError && (
+                      <div className="text-red-500 text-sm">{addError}</div>
+                    )}
+                    <div className="flex justify-end space-x-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowAddModal(false)}
+                        className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={addLoading}
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50"
+                      >
+                        {addLoading ? "Adding..." : "Add Product"}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
+
+            {/* Create Category Modal */}
+            {showCreateCategory && (
+              <div className="fixed inset-0 bg-white bg-opacity-90 flex items-center justify-center p-4 z-50">
+                <div className="bg-white rounded-lg shadow-xl w-full max-w-sm">
+                  <div className="flex items-center justify-between p-4 border-b border-gray-200">
+                    <h2 className="text-lg font-bold text-gray-900">Create New Category</h2>
+                    <button
+                      onClick={() => setShowCreateCategory(false)}
+                      className="text-gray-400 hover:text-gray-600"
+                    >
+                      <X className="h-6 w-6" />
+                    </button>
+                  </div>
+                  <form onSubmit={onCreateCategory} className="p-4 space-y-4">
+                    <input
+                      type="text"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-lg text-gray-700"
+                      placeholder="Category name"
+                      value={newCategory}
+                      onChange={e => setNewCategory(e.target.value)}
+                      required
+                    />
+                    <div className="flex justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setShowCreateCategory(false)}
+                        className="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                      >
+                        Create
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            )}
           </div>
         </main>
       </div>
