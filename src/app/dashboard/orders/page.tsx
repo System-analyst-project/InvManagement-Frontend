@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image"; // Add this import if not present
 import React, { useState, useEffect } from "react";
 import {
   Package,
@@ -20,6 +21,7 @@ import {
   LogOut,
   Menu,
   X,
+  Users,
 } from "lucide-react";
 
 interface Order {
@@ -57,7 +59,7 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Inventory", href: "/dashboard/products", icon: Package },
   { name: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
-  { name: "Reports", href: "/dashboard/reports", icon: BarChart3 },
+  { name: "Suppliers", href: "/dashboard/suppliers", icon: Users },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -449,18 +451,20 @@ const OrdersPage: React.FC = () => {
     window.location.href = "/";
   };
 
-  const SidebarContent = ({ currentPage }: { currentPage: string }) => {
-    return (
-      <div className="flex flex-col h-full bg-white border-r border-gray-200">
-        {/* Logo */}
-        <div className="flex items-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
-          <div className="flex items-center space-x-2">
-            <div className="w-6 h-6 bg-black flex items-center justify-center">
-              <div className="text-white font-bold text-sm">▶</div>
-            </div>
-            <span className="text-lg font-bold text-black">INVENTORY</span>
-          </div>
-        </div>
+function SidebarContent({ currentPage }: { currentPage: string }) {
+  return (
+    <div className="flex flex-col h-full bg-white border-r border-gray-200">
+      {/* Logo */}
+      <div className="flex items-center justify-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
+        <Image
+          src="/img/Logo_remove.png"
+          alt="Logo"
+          width={200}
+          height={52}
+          className="w-32 h-auto"
+          priority
+        />
+      </div>
 
         {/* User Panel Label */}
         <div className="px-4 py-3">
@@ -718,11 +722,6 @@ const OrdersPage: React.FC = () => {
                     >
                       <Plus className="h-4 w-4" />
                       <span>Create order</span>
-                    </button>
-
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg flex items-center space-x-2 hover:bg-gray-50 text-gray-700">
-                      <Filter className="h-4 w-4" />
-                      <span>Filters</span>
                     </button>
 
                     <button className="px-4 py-2 border border-gray-300 rounded-lg flex items-center space-x-2 hover:bg-gray-50 text-gray-700">

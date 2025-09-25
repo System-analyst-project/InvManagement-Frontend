@@ -68,10 +68,10 @@ export function Sidebar() {
           <li>
             <a
               className="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-blue-100 transition"
-              href="/report"
+              href="/supplier"
             >
               <ChartBarIcon className="w-6 h-6 text-[#84828A]" />
-              <span className="text-lg font-semibold text-[#84828A]">Report</span>
+              <span className="text-lg font-semibold text-[#84828A]">Supplier</span>
             </a>
           </li>
           <li>
