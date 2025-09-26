@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 
 // Add these interfaces at the top of your file
 interface Product {
@@ -53,7 +54,8 @@ const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "Inventory", href: "/dashboard/products", icon: Package },
   { name: "Orders", href: "/dashboard/orders", icon: ShoppingCart },
-  { name: "Reports", href: "/dashboard/reports", icon: BarChart3 },
+  { name: "User", href: "/dashboard/user", icon: Users },
+  { name: "Suppliers", href: "/dashboard/supplier", icon: Users },
   { name: "Settings", href: "/dashboard/settings", icon: Settings },
 ];
 
@@ -450,13 +452,15 @@ function SidebarContent({ currentPage }: { currentPage: string }) {
   return (
     <div className="flex flex-col h-full bg-white border-r border-gray-200">
       {/* Logo */}
-      <div className="flex items-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
-        <div className="flex items-center space-x-2">
-          <div className="w-6 h-6 bg-black flex items-center justify-center">
-            <div className="text-white font-bold text-sm">▶</div>
-          </div>
-          <span className="text-lg font-bold text-black">INVENTORY</span>
-        </div>
+    <div className="flex items-center justify-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
+        <Image
+          src="/img/Logo_remove.png"
+          alt="Logo"
+          width={200}
+          height={52}
+          className="w-32 h-auto"
+          priority
+        />
       </div>
 
       {/* User Panel Label */}
