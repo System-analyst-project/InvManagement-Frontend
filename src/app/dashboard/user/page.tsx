@@ -31,7 +31,7 @@ function SidebarContent({ currentPage }: { currentPage: string }) {
       {/* Logo */}
       <div className="flex items-center justify-center h-16 flex-shrink-0 px-4 bg-white border-b border-gray-200">
         <Image
-          src="/img/Logo_remove.png"
+          src="/img/logoInv.png"
           alt="Logo"
           width={200}
           height={52}

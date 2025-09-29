@@ -13,27 +13,38 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function onSubmit(e: React.FormEvent) {
+async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setLoading(true);
     
     try {
+      if (!process.env.NEXT_PUBLIC_API_URL) {
+        throw new Error("API URL not configured");
+      }
+      
       const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/auth/login`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
         body: JSON.stringify({ email, password }),
       });
+
+      if (!res.ok) {
+        const data = await res.json();
+        throw new Error(data?.error || `HTTP error! status: ${res.status}`);
+      }
+
       const data = await res.json();
-      if (!res.ok) throw new Error(data?.error || "Login failed");
       localStorage.setItem("token", data.token);
       router.push("/suggestion");
     } catch (err: any) {
-      setError(err.message);
+      console.error("Login error:", err);
+      setError(err.message || "Network error occurred. Please try again.");
     } finally {
       setLoading(false);
     }
-  }
+    console.log(process.env.NEXT_PUBLIC_API_URL);
+}
 
   return (
     <div className="min-h-screen flex flex-col md:flex-row">
@@ -41,7 +52,10 @@ export default function LoginPage() {
       <div className="md:w-1/2 w-full flex flex-col justify-center items-center bg-[#1389D8] py-8 px-4">
         <div className="flex flex-col md:flex-row justify-center items-center w-full mb-8">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white text-center md:text-left">
-            WareHouse Application
+           Inventory
+          </h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4 text-white text-center md:text-left md:ml-2">
+             Management 
           </h1>
           <div className="bg-[#1389D8] w-32 h-12 md:w-40 md:h-20"></div>
         </div>
